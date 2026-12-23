@@ -80,10 +80,14 @@ const Footer: React.FC = () => {
               </ul>
             </div>
 
-            <div className="footer-section">
+            <div className="footer-section footer-reach">
               <h4 className="footer-title meta">تواصل</h4>
               <ul className="footer-contact">
-                <li>{storeInfo.storeAddress || "المملكة العربية السعودية"}</li>
+                <li>
+                  <span>
+                    {storeInfo.storeAddress || "المملكة العربية السعودية"}
+                  </span>
+                </li>
                 {storeInfo.storePhone && (
                   <li>
                     <a
@@ -107,11 +111,11 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* كتلة السجل التجاري: تظهر ما دام أحد الرقمين مضبوطاً في الإعدادات */}
-      {(crNumber || crUnified) && (
-        <div className="footer-cr">
-          <div className="container footer-cr-inner">
-            <div className="footer-cr-body">
+      {/* شريط واحد: السجل التجاري (إن ضُبط أحد الرقمين في الإعدادات) ثم الحقوق */}
+      <div className="footer-legal">
+        <div className="container footer-legal-inner">
+          {(crNumber || crUnified) && (
+            <div className="footer-cr">
               <img
                 className="footer-cr-logo"
                 src="/images/sbc-logo.svg"
@@ -133,28 +137,25 @@ const Footer: React.FC = () => {
                   </div>
                 )}
               </dl>
+              {crVerifyUrl && (
+                <a
+                  className="footer-cr-verify"
+                  href={crVerifyUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  تحقّق من السجل لدى المركز السعودي للأعمال
+                </a>
+              )}
             </div>
+          )}
 
-            {crVerifyUrl && (
-              <a
-                className="footer-cr-verify"
-                href={crVerifyUrl}
-                target="_blank"
-                rel="noreferrer"
-              >
-                تحقّق من السجل لدى المركز السعودي للأعمال
-              </a>
-            )}
+          <div className="footer-copy">
+            <p className="meta">
+              © {new Date().getFullYear()} {storeName} · جميع الحقوق محفوظة
+            </p>
+            <p className="meta footer-line">تقنية تعمل كما وُعدت</p>
           </div>
-        </div>
-      )}
-
-      <div className="footer-bottom">
-        <div className="container footer-bottom-content">
-          <p className="meta">
-            © {new Date().getFullYear()} {storeName} · جميع الحقوق محفوظة
-          </p>
-          <p className="meta footer-line">تقنية تعمل كما وُعدت</p>
         </div>
       </div>
     </footer>

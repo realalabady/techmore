@@ -209,33 +209,6 @@ body {
   }
 }
 
-/* ---------- التذييل على الجوال ---------- */
-@media (max-width: 560px) {
-  /* عمودا روابط متجاوران، والتواصل بعرض كامل حتى لا ينكسر الرقم والبريد */
-  .footer-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
-
-  .footer-grid > .footer-section:last-child {
-    grid-column: 1 / -1;
-  }
-
-  .footer-contact a {
-    overflow-wrap: anywhere;
-  }
-
-  .footer-cr-inner {
-    flex-wrap: wrap;
-    gap: 14px;
-  }
-
-  .footer-bottom-content {
-    flex-direction: column;
-    gap: 6px;
-    text-align: center;
-  }
-}
-
 /* ---------- لوحة التحكم: تفاصيل ---------- */
 @media (max-width: 768px) {
   /* تبويبات الإعدادات: شريط أفقي بأسماء ظاهرة، لا زر واحد بعرض الشاشة */
