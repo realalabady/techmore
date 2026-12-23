@@ -7,6 +7,7 @@ import { storeDoc } from "../../config/store";
 import { useStore } from "../../store/useStore";
 import { getUserOrders } from "../../services/firestore";
 import type { FirestoreOrder } from "../../services/firestore";
+import { isProductVisible } from "../../utils/storefront";
 import Header from "../../components/Header/Header";
 import Footer from "../../components/Footer/Footer";
 import "./Account.css";
@@ -556,7 +557,7 @@ const Account: React.FC<AccountProps> = ({ initialTab }) => {
                     <div className="wishlist-grid">
                       {wishlist.map((productId) => {
                         const product = products.find(
-                          (p) => p.id === productId,
+                          (p) => p.id === productId && isProductVisible(p),
                         );
                         if (!product) return null;
                         return (

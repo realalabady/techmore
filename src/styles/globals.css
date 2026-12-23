@@ -584,6 +584,11 @@ textarea {
 }
 
 /* زر "يظهر في": مضغوط = ظاهر في واجهة المتجر. مشترك بين صفحات لوحة التحكم. */
+.show-chips {
+  display: flex;
+  gap: 6px;
+}
+
 .show-chip {
   padding: 5px 12px;
   border: 1px solid var(--line);

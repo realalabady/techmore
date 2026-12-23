@@ -25,7 +25,7 @@ import {
 import { uploadImages } from "../../services/storage";
 import { scrapeProductByUrl, convertToProductVariants } from "../../services/scraperService";
 import type { Product, ProductVariantType, ProductVariant } from "../../types";
-import { isProductOnHome } from "../../utils/storefront";
+import { isProductOnHome, isProductVisible } from "../../utils/storefront";
 import "./Products.css";
 
 const Products: React.FC = () => {
@@ -46,6 +46,7 @@ const Products: React.FC = () => {
     stock: "",
     featured: false,
     showOnHome: false,
+    visible: true,
     images: [] as string[],
     supplierUrl: "",
     supplierName: "",
@@ -79,7 +80,8 @@ const Products: React.FC = () => {
     const matchesStock =
       !stockFilter ||
       (stockFilter === "in-stock" && p.stock > 0) ||
-      (stockFilter === "out-of-stock" && p.stock === 0);
+      (stockFilter === "out-of-stock" && p.stock === 0) ||
+      (stockFilter === "hidden" && !isProductVisible(p));
     return matchesSearch && matchesCategory && matchesStock;
   });
 
@@ -102,6 +104,7 @@ const Products: React.FC = () => {
         stock: product.stock.toString(),
         featured: product.featured,
         showOnHome: isProductOnHome(product),
+        visible: isProductVisible(product),
         images: product.images,
         supplierUrl: product.supplierUrl || "",
         supplierName: product.supplierName || "",
@@ -130,6 +133,7 @@ const Products: React.FC = () => {
         stock: "",
         featured: false,
         showOnHome: false,
+        visible: true,
         images: [],
         supplierUrl: "",
         supplierName: "",
@@ -233,6 +237,7 @@ const Products: React.FC = () => {
         stock: stock,
         featured: formData.featured,
         showOnHome: formData.showOnHome,
+        visible: formData.visible,
         createdAt: editingProduct?.createdAt || new Date(),
         updatedAt: new Date(),
       };
@@ -292,6 +297,17 @@ const Products: React.FC = () => {
       alert(`حدث خطأ أثناء حفظ المنتج: ${errorMsg}`);
     } finally {
       setLoading(false);
+    }
+  };
+
+  const toggleVisible = async (product: Product) => {
+    try {
+      await updateProductInFirestore(product.id, {
+        visible: !isProductVisible(product),
+      });
+    } catch (error) {
+      console.error("Error updating product visibility:", error);
+      alert("حدث خطأ أثناء تحديث ظهور المنتج");
     }
   };
 
@@ -444,6 +460,7 @@ const Products: React.FC = () => {
         stock: "10",
         featured: false,
         showOnHome: false,
+        visible: true,
         images: scraped.images || [],
         supplierUrl: scraped.supplierUrl || "",
         supplierName: scraped.supplierName || "",
@@ -494,6 +511,7 @@ const Products: React.FC = () => {
           stock: "10",
           featured: false,
           showOnHome: false,
+          visible: true,
           images: scraped.images || [],
           supplierUrl: scraped.supplierUrl || "",
           supplierName: scraped.supplierName || "",
@@ -653,6 +671,7 @@ const Products: React.FC = () => {
             <option value="">الحالة</option>
             <option value="in-stock">متوفر</option>
             <option value="out-of-stock">نفذت الكمية</option>
+            <option value="hidden">مخفي</option>
           </select>
           <button
             className="btn btn-outline btn-sm"
@@ -762,16 +781,29 @@ const Products: React.FC = () => {
                     {product.featured && (
                       <span className="badge badge-primary">مميز</span>
                     )}
+                    {!isProductVisible(product) && (
+                      <span className="badge badge-warning">مخفي</span>
+                    )}
                   </td>
                   <td>
-                    <button
-                      type="button"
-                      className="show-chip"
-                      aria-pressed={isProductOnHome(product)}
-                      onClick={() => toggleOnHome(product)}
-                    >
-                      الرئيسية
-                    </button>
+                    <div className="show-chips">
+                      <button
+                        type="button"
+                        className="show-chip"
+                        aria-pressed={isProductVisible(product)}
+                        onClick={() => toggleVisible(product)}
+                      >
+                        المتجر
+                      </button>
+                      <button
+                        type="button"
+                        className="show-chip"
+                        aria-pressed={isProductOnHome(product)}
+                        onClick={() => toggleOnHome(product)}
+                      >
+                        الرئيسية
+                      </button>
+                    </div>
                   </td>
                   <td>
                     <div className="actions-cell">
@@ -976,6 +1008,16 @@ const Products: React.FC = () => {
                       }
                     />
                     <span>منتج مميز</span>
+                  </label>
+                  <label className="checkbox-label">
+                    <input
+                      type="checkbox"
+                      checked={formData.visible}
+                      onChange={(e) =>
+                        setFormData({ ...formData, visible: e.target.checked })
+                      }
+                    />
+                    <span>ظاهر للزوار في المتجر</span>
                   </label>
                   <label className="checkbox-label">
                     <input

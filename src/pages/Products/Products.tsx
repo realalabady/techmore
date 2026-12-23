@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useSearchParams, Link } from "react-router-dom";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { useStore } from "../../store/useStore";
+import { isProductVisible } from "../../utils/storefront";
 import "./Products.css";
 
 const Products: React.FC = () => {
@@ -16,7 +17,7 @@ const Products: React.FC = () => {
   const searchParam = searchParams.get("search");
 
   // فلترة المنتجات
-  let filteredProducts = [...products];
+  let filteredProducts = products.filter(isProductVisible);
 
   // فلتر حسب التصنيف
   if (categoryParam) {

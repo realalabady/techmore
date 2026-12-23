@@ -10,6 +10,7 @@ import {
   categoryPath,
   isCategoryOnHome,
   isProductOnHome,
+  isProductVisible,
 } from "../../utils/storefront";
 import "./Home.css";
 
@@ -48,7 +49,9 @@ const Home: React.FC = () => {
 
   // ما يظهر هنا يختاره الأدمن من لوحة التحكم (التصنيفات والمنتجات).
   const homeCategories = categories.filter(isCategoryOnHome);
-  const shelf = products.filter(isProductOnHome);
+  const shelf = products.filter(
+    (p) => isProductVisible(p) && isProductOnHome(p),
+  );
   const heroCategory = homeCategories[0];
   const spotlight = categories.find((c) => c.id === SPOTLIGHT_ID);
   const showSpotlight = !spotlight || isCategoryOnHome(spotlight);

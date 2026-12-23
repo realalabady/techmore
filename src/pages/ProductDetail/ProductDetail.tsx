@@ -3,6 +3,7 @@ import { useParams, Link } from "react-router-dom";
 import { Minus, Plus } from "lucide-react";
 import { useStore } from "../../store/useStore";
 import { useCartToast } from "../../hooks/useCartToast";
+import { isProductVisible } from "../../utils/storefront";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import CareContact from "../../components/CareContact/CareContact";
 import "./ProductDetail.css";
@@ -26,8 +27,14 @@ const cleanDescription = (desc: string): string => {
 
 const ProductDetail: React.FC = () => {
   const { id } = useParams<{ id: string }>();
-  const { products, addToCart, toggleWishlist, isInWishlist, categories } =
-    useStore();
+  const {
+    products,
+    addToCart,
+    toggleWishlist,
+    isInWishlist,
+    categories,
+    isAdmin,
+  } = useStore();
   const [selectedImage, setSelectedImage] = useState(0);
   const { notifyAdded } = useCartToast();
   const [quantity, setQuantity] = useState(1);
@@ -37,7 +44,10 @@ const ProductDetail: React.FC = () => {
   const [addedToCart, setAddedToCart] = useState(false);
   const [selectedVariants, setSelectedVariants] = useState<Record<string, string>>({});
 
-  const product = products.find((p) => p.id === id);
+  // المخفي يفتحه الأدمن للمعاينة فقط، والزائر يرى "غير موجود".
+  const product = products.find(
+    (p) => p.id === id && (isProductVisible(p) || isAdmin()),
+  );
   const categoryName = product
     ? categories.find((c) => c.id === product.category)?.name ||
       product.category
@@ -157,7 +167,12 @@ const ProductDetail: React.FC = () => {
 
   // منتجات ذات صلة (نفس التصنيف)
   const relatedProducts = products
-    .filter((p) => p.category === product.category && p.id !== product.id)
+    .filter(
+      (p) =>
+        isProductVisible(p) &&
+        p.category === product.category &&
+        p.id !== product.id,
+    )
     .slice(0, 4);
 
   return (

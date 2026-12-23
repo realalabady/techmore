@@ -39,6 +39,7 @@ export interface Product {
   stock: number;
   featured: boolean;
   showOnHome?: boolean; // يظهر في الصفحة الرئيسية (يختاره الأدمن)
+  visible?: boolean; // يظهر للزوار في المتجر؛ غيابه يعني ظاهر
   createdAt: Date;
   updatedAt: Date;
   specs?: Record<string, string>;

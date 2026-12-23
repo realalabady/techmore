@@ -8,6 +8,9 @@ export const isInHeader = (c: Category) => c.showInHeader ?? false;
 export const isInFooter = (c: Category) => c.showInFooter ?? true;
 export const isCategoryOnHome = (c: Category) => c.showOnHome ?? true;
 
+/** المنتج المخفي يبقى في لوحة التحكم ولا يراه الزائر في أي صفحة. */
+export const isProductVisible = (p: Product) => p.visible ?? true;
+
 /** منتج محفوظ قبل إضافة الحقل: "مميز" كان يعني تقديمه في الرئيسية. */
 export const isProductOnHome = (p: Product) =>
   p.showOnHome ?? Boolean(p.featured);
