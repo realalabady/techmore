@@ -17,7 +17,7 @@ import {
 } from "firebase/firestore";
 import { db } from "../config/firebase";
 import { storeCol, storeDoc, STORE_ID } from "../config/store";
-import type { Product, Category } from "../types";
+import type { Product, Category, HeroSlide } from "../types";
 import { useStore } from "../store/useStore";
 import { buildInvoiceSnapshot } from "../utils/invoice";
 import type { BusinessInfo } from "../config/business";
@@ -535,6 +535,8 @@ export interface StoreSettings {
   // الهوية النظامية والفاتورة. الاسم "business" لا "legal": مستند
   // settings/legal مأخوذ أصلاً لنصوص الصفحات النظامية (الشحن، الاسترجاع...).
   business?: Partial<BusinessInfo>;
+  /** صور واجهة الصفحة الرئيسية، بترتيب العرض */
+  hero?: { slides: HeroSlide[] };
   updatedAt?: Date;
 }
 
@@ -563,6 +565,7 @@ export const updateSettings = async (
 
 export const subscribeToSettings = (
   callback: (settings: StoreSettings | null) => void,
+  onError?: () => void,
 ) => {
   const docRef = storeDoc("settings", "store");
   return onSnapshot(
@@ -570,7 +573,10 @@ export const subscribeToSettings = (
     (docSnap) => {
       callback(docSnap.exists() ? (docSnap.data() as StoreSettings) : null);
     },
-    snapshotError("settings/store"),
+    (error) => {
+      snapshotError("settings/store")(error);
+      onError?.();
+    },
   );
 };
 

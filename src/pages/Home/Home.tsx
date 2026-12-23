@@ -5,15 +5,13 @@ import ProductCard from "../../components/ProductCard/ProductCard";
 import { useStore } from "../../store/useStore";
 import { media } from "../../config/media";
 import { ACCESSORIES_ID } from "../../data/defaultCategories";
+import { heroSources } from "../../utils/heroSlides";
 import {
   categoryPath,
   isCategoryOnHome,
   isProductOnHome,
 } from "../../utils/storefront";
 import "./Home.css";
-
-/** شرائح الواجهة: صور أجهزة حقيقية. الصورة يساراً والنص على لوح كحلي يميناً. */
-const SLIDES = media.hero;
 
 /** ما نلتزم به في كل طلب. */
 const PROMISES = [
@@ -27,19 +25,26 @@ const ease = [0.22, 1, 0.36, 1] as [number, number, number, number];
 const SLIDE_MS = 5000;
 
 const Home: React.FC = () => {
-  const { products, categories, user } = useStore();
+  const { products, categories, user, heroSlides } = useStore();
   const reduce = useReducedMotion();
   const [slide, setSlide] = useState(0);
 
+  // صور الواجهة يديرها الأدمن. العدد قد يقلّ والصفحة مفتوحة، فنلفّ المؤشر.
+  const slides = heroSlides ?? [];
+  const slideCount = slides.length;
+  const active = slideCount ? slide % slideCount : 0;
+  const current = slides[active];
+  const sources = current && heroSources(current.image);
+
   // تبديل تلقائي للشرائح، ويتوقف إن طلب المستخدم تقليل الحركة.
   useEffect(() => {
-    if (reduce) return;
+    if (reduce || slideCount < 2) return;
     const id = window.setInterval(
-      () => setSlide((i) => (i + 1) % SLIDES.length),
+      () => setSlide((i) => (i + 1) % slideCount),
       SLIDE_MS,
     );
     return () => window.clearInterval(id);
-  }, [reduce]);
+  }, [reduce, slideCount]);
 
   // ما يظهر هنا يختاره الأدمن من لوحة التحكم (التصنيفات والمنتجات).
   const homeCategories = categories.filter(isCategoryOnHome);
@@ -55,50 +60,52 @@ const Home: React.FC = () => {
     transition: { duration: 0.6, delay: i * 0.06, ease },
   });
 
-  const current = SLIDES[slide];
-
   return (
     <div className="home">
-      {/* ١. الواجهة: صورة كاملة العرض، النص فوقها */}
+      {/* ١. الواجهة: الصورة يساراً والنص على لوح كحلي يميناً */}
       <section className="hero">
         <div className="hero-stage">
           <AnimatePresence mode="sync">
-            <motion.div
-              key={current.wide}
-              className="hero-layer"
-              initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: reduce ? 0 : 1.2, ease }}
-            >
-              {/* المكتب يأخذ قصّة ٣:٢ على يسار اللوح، والجوال مربّعاً كاملاً. */}
-              <picture>
-                <source media="(min-width: 981px)" srcSet={current.wide} />
-                <img
-                  src={current.square}
-                  alt={current.alt}
-                  className="hero-img"
-                  decoding="async"
-                  fetchPriority="high"
-                />
-              </picture>
-            </motion.div>
+            {current && sources && (
+              <motion.div
+                key={current.id}
+                className="hero-layer"
+                initial={reduce ? { opacity: 1 } : { opacity: 0, scale: 1.04 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: reduce ? 0 : 1.2, ease }}
+              >
+                {/* المكتب يأخذ قصّة ٣:٢ على يسار اللوح، والجوال مربّعاً كاملاً. */}
+                <picture>
+                  <source media="(min-width: 981px)" srcSet={sources.wide} />
+                  <img
+                    src={sources.square}
+                    alt={current.caption}
+                    className="hero-img"
+                    decoding="async"
+                    fetchPriority="high"
+                  />
+                </picture>
+              </motion.div>
+            )}
           </AnimatePresence>
           <div className="hero-scrim" />
 
           <div className="container hero-foot">
-            <span className="meta hero-caption">{current.caption}</span>
-            <div className="hero-dots">
-              {SLIDES.map((s, i) => (
-                <button
-                  key={s.wide}
-                  className={`hero-dot ${i === slide ? "is-on" : ""}`}
-                  aria-label={`الشريحة ${i + 1}`}
-                  aria-current={i === slide}
-                  onClick={() => setSlide(i)}
-                />
-              ))}
-            </div>
+            <span className="meta hero-caption">{current?.caption}</span>
+            {slideCount > 1 && (
+              <div className="hero-dots">
+                {slides.map((s, i) => (
+                  <button
+                    key={s.id}
+                    className={`hero-dot ${i === active ? "is-on" : ""}`}
+                    aria-label={`الشريحة ${i + 1}`}
+                    aria-current={i === active}
+                    onClick={() => setSlide(i)}
+                  />
+                ))}
+              </div>
+            )}
           </div>
         </div>
 

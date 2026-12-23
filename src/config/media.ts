@@ -1,3 +1,5 @@
+import type { HeroSlide } from "../types";
+
 /**
  * صور المتجر: لقطات حقيقية من Unsplash (رخصة Unsplash المجانية، استعمال تجاري
  * بلا إسناد إلزامي). تُخدم من شبكة Unsplash مع قصّ وضغط حسب المقاس.
@@ -16,26 +18,24 @@ const PHOTOS = {
 } as const;
 
 export const media = {
+  /** صور بداية للواجهة، يستبدلها الأدمن من لوحة التحكم. */
   hero: [
     {
-      wide: unsplash(PHOTOS.laptop, 1800, 1200),
-      square: unsplash(PHOTOS.laptop, 1000, 1000),
-      alt: "لابتوب نصف مفتوح يتوهّج في الظلام",
+      id: "default-laptop",
+      image: unsplash(PHOTOS.laptop, 1800, 1200),
       caption: "لابتوبات",
     },
     {
-      wide: unsplash(PHOTOS.phone, 1800, 1200),
-      square: unsplash(PHOTOS.phone, 1000, 1000),
-      alt: "جوال أسود بكاميرا ثلاثية على سطح داكن",
+      id: "default-phone",
+      image: unsplash(PHOTOS.phone, 1800, 1200),
       caption: "جوالات",
     },
     {
-      wide: unsplash(PHOTOS.headphones, 1800, 1200),
-      square: unsplash(PHOTOS.headphones, 1000, 1000),
-      alt: "سماعات رأس لاسلكية سوداء",
+      id: "default-headphones",
+      image: unsplash(PHOTOS.headphones, 1800, 1200),
       caption: "صوتيات",
     },
-  ],
+  ] as HeroSlide[],
   /** صور بداية للتصنيفات، يستبدلها الأدمن من لوحة التحكم. */
   categories: {
     phones: unsplash(PHOTOS.phone, 500, 500),

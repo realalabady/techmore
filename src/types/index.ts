@@ -156,6 +156,15 @@ export interface Category {
   updatedAt?: Date;
 }
 
+/** شريحة في واجهة الصفحة الرئيسية. */
+export interface HeroSlide {
+  id: string;
+  image: string;
+  /** التسمية الصغيرة تحت الصورة، وهي وصفها لقارئ الشاشة. */
+  caption: string;
+  visible?: boolean;
+}
+
 export interface Subcategory {
   id: string;
   name: string;

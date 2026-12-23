@@ -1,6 +1,12 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import type { Product, CartItem, User, Category } from "../types";
+import type {
+  Product,
+  CartItem,
+  User,
+  Category,
+  HeroSlide,
+} from "../types";
 import { DEFAULT_BUSINESS_INFO } from "../config/business";
 import type { BusinessInfo } from "../config/business";
 
@@ -52,6 +58,11 @@ interface StoreState {
   // الهوية النظامية للفاتورة (من Firestore settings/store.business)
   businessInfo: BusinessInfo;
   setBusinessInfo: (info: Partial<BusinessInfo>) => void;
+
+  // صور الواجهة الظاهرة للزائر. null = الإعدادات لم تصل بعد، فلا نعرض
+  // الصور الافتراضية ثم نستبدلها أمامه.
+  heroSlides: HeroSlide[] | null;
+  setHeroSlides: (slides: HeroSlide[]) => void;
 
   // Wishlist (المفضلة)
   wishlist: string[];
@@ -173,6 +184,10 @@ export const useStore = create<StoreState>()(
       businessInfo: DEFAULT_BUSINESS_INFO,
       setBusinessInfo: (info) =>
         set((state) => ({ businessInfo: { ...state.businessInfo, ...info } })),
+
+      // Hero
+      heroSlides: null,
+      setHeroSlides: (heroSlides) => set({ heroSlides }),
 
       // Wishlist
       wishlist: [],

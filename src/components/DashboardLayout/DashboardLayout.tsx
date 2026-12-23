@@ -18,6 +18,7 @@ import {
   Store,
   BellOff,
   FileText,
+  Images,
 } from "lucide-react";
 import { signOut } from "firebase/auth";
 import { auth } from "../../config/firebase";
@@ -36,6 +37,7 @@ const menuItems = [
   { path: "/dashboard/products", icon: Package, label: "المنتجات" },
   { path: "/dashboard/orders", icon: ShoppingCart, label: "الطلبات" },
   { path: "/dashboard/categories", icon: Tags, label: "التصنيفات" },
+  { path: "/dashboard/hero", icon: Images, label: "صور الواجهة" },
   { path: "/dashboard/customers", icon: Users, label: "العملاء" },
   { path: "/dashboard/messages", icon: MessageSquare, label: "الرسائل" },
   { path: "/dashboard/analytics", icon: BarChart3, label: "التقارير" },

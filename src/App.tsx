@@ -12,6 +12,7 @@ import {
   subscribeToSettings,
 } from "./services/firestore";
 import { useStore } from "./store/useStore";
+import { visibleHeroSlides } from "./utils/heroSlides";
 
 // Layouts (loaded immediately - small components)
 import Header from "./components/Header/Header";
@@ -54,6 +55,7 @@ const CJProducts = lazy(() => import("./pages/Dashboard/CJProducts"));
 const CJOrders = lazy(() => import("./pages/Dashboard/CJOrders"));
 const CJSettings = lazy(() => import("./pages/Dashboard/CJSettings"));
 const LegalPages = lazy(() => import("./pages/Dashboard/LegalPages"));
+const HeroSlides = lazy(() => import("./pages/Dashboard/HeroSlides"));
 
 // Styles
 import "./styles/globals.css";
@@ -96,8 +98,14 @@ const StoreLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => (
 );
 
 const App: React.FC = () => {
-  const { setUser, setProducts, setCategories, setStoreInfo, setBusinessInfo } =
-    useStore();
+  const {
+    setUser,
+    setProducts,
+    setCategories,
+    setStoreInfo,
+    setBusinessInfo,
+    setHeroSlides,
+  } = useStore();
   const [loading, setLoading] = useState(true);
 
   // الاشتراك المركزي في المنتجات والتصنيفات وإعدادات المتجر
@@ -116,13 +124,20 @@ const App: React.FC = () => {
         ) as Partial<T>;
       if (settings?.store) setStoreInfo(filled(settings.store));
       if (settings?.business) setBusinessInfo(filled(settings.business));
-    });
+      setHeroSlides(visibleHeroSlides(settings?.hero?.slides));
+    }, () => setHeroSlides(visibleHeroSlides()));
     return () => {
       unsubProducts();
       unsubCategories();
       unsubSettings();
     };
-  }, [setProducts, setCategories, setStoreInfo, setBusinessInfo]);
+  }, [
+    setProducts,
+    setCategories,
+    setStoreInfo,
+    setBusinessInfo,
+    setHeroSlides,
+  ]);
 
   // الحفاظ على جلسة المستخدم عند تحديث الصفحة
   useEffect(() => {
@@ -200,6 +215,7 @@ const App: React.FC = () => {
           <Route index element={<DashboardHome />} />
           <Route path="products" element={<Products />} />
           <Route path="categories" element={<Categories />} />
+          <Route path="hero" element={<HeroSlides />} />
           <Route path="orders" element={<Orders />} />
           <Route path="customers" element={<Customers />} />
           <Route path="analytics" element={<Analytics />} />
