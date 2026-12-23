@@ -5,6 +5,14 @@ import { categoryPath, isInFooter } from "../../utils/storefront";
 import { whatsAppLink } from "../../utils/whatsapp";
 import "./Footer.css";
 
+/** شعارات الدفع الإلكتروني في شريط التذييل. */
+const PAY_LOGOS = [
+  { file: "apple-pay", name: "Apple Pay" },
+  { file: "visa", name: "Visa" },
+  { file: "mastercard", name: "Mastercard" },
+  { file: "samsung-pay", name: "Samsung Pay" },
+];
+
 // السجل التجاري — من businessInfo (الإعدادات)، وقيمه الافتراضية هي أرقام شهادة
 // وزارة التجارة في src/config/business.ts. مصدر واحد مع الفاتورة، فلا يختلف
 // التذييل عن المستند المطبوع.
@@ -111,7 +119,8 @@ const Footer: React.FC = () => {
         </div>
       </div>
 
-      {/* شريط واحد: السجل التجاري (إن ضُبط أحد الرقمين في الإعدادات) ثم الحقوق */}
+      {/* شريط واحد: السجل التجاري (إن ضُبط أحد الرقمين في الإعدادات)، ثم شعارات
+          الدفع، ثم الحقوق */}
       <div className="footer-legal">
         <div className="container footer-legal-inner">
           {(crNumber || crUnified) && (
@@ -149,6 +158,14 @@ const Footer: React.FC = () => {
               )}
             </div>
           )}
+
+          <ul className="footer-pay" aria-label="طرق الدفع الإلكتروني">
+            {PAY_LOGOS.map(({ file, name }) => (
+              <li key={file}>
+                <img src={`/images/pay/${file}.svg`} alt={name} />
+              </li>
+            ))}
+          </ul>
 
           <div className="footer-copy">
             <p className="meta">

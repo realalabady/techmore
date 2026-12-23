@@ -168,6 +168,28 @@
   color: var(--ink);
 }
 
+/* الشعارات بألوانها الرسمية، فتحتاج خلفية بيضاء فوق الكحلي */
+.footer-pay {
+  display: flex;
+  gap: 8px;
+  list-style: none;
+}
+
+.footer-pay li {
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 34px;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.footer-pay img {
+  width: 38px;
+  height: 20px;
+  object-fit: contain;
+}
+
 .footer-copy {
   display: flex;
   align-items: center;
