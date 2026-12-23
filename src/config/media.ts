@@ -5,47 +5,53 @@ import type { HeroSlide } from "../types";
  * بلا إسناد إلزامي). تُخدم من شبكة Unsplash مع قصّ وضغط حسب المقاس.
  */
 const unsplash = (id: string, w: number, h?: number) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=80&w=${w}${h ? `&h=${h}` : ""}`;
+  `https://images.unsplash.com/${id}?auto=format&fit=crop&q=85&w=${w}${h ? `&h=${h}` : ""}`;
 
 const PHOTOS = {
-  laptop: "photo-1531297484001-80022131f5a1", // لابتوب نصف مفتوح يتوهّج في الظلام
-  phone: "photo-1759588071814-f960ed8f7ee8", // جوال أسود بكاميرا ثلاثية
-  headphones: "photo-1599669454515-1b2e0173f302", // سماعات رأس سوداء على أسود
-  flatlay: "photo-1628911773925-2586d87f2b5c", // سماعات وساعة وجوال على سطح داكن
-  laptopGlow: "photo-1537498425277-c283d32ef9db", // لابتوب بإضاءة لوحة المفاتيح
-  earbuds: "photo-1603351154351-5e2d0600bb77", // علب سماعات لاسلكية بانعكاس
-  smartwatch: "photo-1546868871-7041f2a55e12", // ساعة ذكية سوداء على أبيض
+  mixer: "photo-1693875161720-b0c2401c1874", // عجّانة ومحمصة في مطبخ داكن بضوء جانبي
+  espresso: "photo-1620052087085-066a45b94877", // ماكينة إسبريسو سوداء وكوب أبيض
+  laundryRoom: "photo-1778731660248-044f78e8c1fb", // غسالة ونشافة رماديتان في غرفة غسيل
+  washer: "photo-1626806787461-102c1bfaaea1", // غسالة بيضاء بين رفوف خشبية
+  blender: "photo-1585237672814-8f85a8118bf6", // إبريق خلاط بفواكه وخضار
+  coffeeMachine: "photo-1637029765108-b2eec167fc83", // ماكينة قهوة سوداء على رخام أبيض
+  coffeeCorner: "photo-1792332778521-b505227c36bc", // ماكينة إسبريسو كروم وفوقها أكواب
+  oven: "photo-1783377996769-8ae94b0bbac9", // فرن مزدوج أخضر بمقابض نحاسية
+  range: "photo-1723902499494-47b2b8cc32cf", // موقد غاز ستيل بمفاتيح معدنية
+  fridge: "photo-1682888818589-404faaa4dbc9", // ثلاجة بيضاء بمقابض نحاسية
+  robotVacuum: "photo-1653990480360-31a12ce9723e", // مكنسة روبوت سوداء على أرضية خشب
+  kitchen: "photo-1639405069836-f82aa6dcb900", // مطبخ حديث بفرن وثلاجة ستيل
 } as const;
 
 export const media = {
   /** صور بداية للواجهة، يستبدلها الأدمن من لوحة التحكم. */
   hero: [
     {
-      id: "default-laptop",
-      image: unsplash(PHOTOS.laptop, 1800, 1200),
-      caption: "لابتوبات",
+      id: "default-kitchen",
+      image: unsplash(PHOTOS.mixer, 1800, 1200),
+      caption: "أجهزة المطبخ",
     },
     {
-      id: "default-phone",
-      image: unsplash(PHOTOS.phone, 1800, 1200),
-      caption: "جوالات",
+      id: "default-coffee",
+      image: unsplash(PHOTOS.espresso, 1800, 1200),
+      caption: "القهوة",
     },
     {
-      id: "default-headphones",
-      image: unsplash(PHOTOS.headphones, 1800, 1200),
-      caption: "صوتيات",
+      id: "default-laundry",
+      image: unsplash(PHOTOS.laundryRoom, 1800, 1200),
+      caption: "الغسيل والتجفيف",
     },
   ] as HeroSlide[],
   /** صور بداية للتصنيفات، يستبدلها الأدمن من لوحة التحكم. */
   categories: {
-    phones: unsplash(PHOTOS.phone, 500, 500),
-    laptops: unsplash(PHOTOS.laptop, 500, 500),
-    audio: unsplash(PHOTOS.headphones, 500, 500),
-    watches: unsplash(PHOTOS.smartwatch, 500, 500),
-    accessories: unsplash(PHOTOS.earbuds, 500, 500),
+    blenders: unsplash(PHOTOS.blender, 640, 640),
+    coffee: unsplash(PHOTOS.coffeeMachine, 640, 640),
+    cooking: unsplash(PHOTOS.oven, 640, 640),
+    fridges: unsplash(PHOTOS.fridge, 640, 640),
+    laundry: unsplash(PHOTOS.washer, 640, 640),
+    vacuums: unsplash(PHOTOS.robotVacuum, 640, 640),
   },
-  aboutHero: unsplash(PHOTOS.flatlay, 1200, 800),
-  aboutBand: unsplash(PHOTOS.laptopGlow, 2400, 1030),
-  accessories: unsplash(PHOTOS.earbuds, 1000, 800),
-  og: unsplash(PHOTOS.laptop, 1200, 630),
+  aboutHero: unsplash(PHOTOS.kitchen, 1200, 800),
+  aboutBand: unsplash(PHOTOS.range, 2400, 1030),
+  /** صورة القسم البارز أسفل الرئيسية (ركن القهوة). */
+  spotlight: unsplash(PHOTOS.coffeeCorner, 1200, 960),
 };

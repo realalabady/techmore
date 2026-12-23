@@ -1,8 +1,8 @@
 import { media } from "../config/media";
 import type { Category } from "../types";
 
-/** معرّف ثابت: شريط الملحقات في الرئيسية يربط بهذا التصنيف. */
-export const ACCESSORIES_ID = "accessories";
+/** معرّف ثابت: القسم البارز أسفل الرئيسية (ركن القهوة) يربط بهذا التصنيف. */
+export const SPOTLIGHT_ID = "coffee";
 
 /**
  * نقطة بداية فقط: تُكتب في قاعدة البيانات بضغطة من صفحة التصنيفات وهي فارغة،
@@ -10,56 +10,67 @@ export const ACCESSORIES_ID = "accessories";
  */
 export const DEFAULT_CATEGORIES: Category[] = [
   {
-    id: "phones",
-    name: "الجوالات",
-    nameEn: "Phones",
-    icon: "Smartphone",
-    image: media.categories.phones,
+    id: "blenders",
+    name: "الخلاطات والعجّانات",
+    nameEn: "Blenders & Mixers",
+    icon: "CupSoda",
+    image: media.categories.blenders,
     order: 0,
     showInHeader: true,
     showInFooter: true,
     showOnHome: true,
   },
   {
-    id: "laptops",
-    name: "اللابتوبات",
-    nameEn: "Laptops",
-    icon: "Laptop",
-    image: media.categories.laptops,
+    id: SPOTLIGHT_ID,
+    name: "ماكينات القهوة",
+    nameEn: "Coffee Machines",
+    icon: "Coffee",
+    image: media.categories.coffee,
     order: 1,
     showInHeader: true,
     showInFooter: true,
     showOnHome: true,
   },
   {
-    id: "audio",
-    name: "الصوتيات",
-    nameEn: "Audio",
-    icon: "Headphones",
-    image: media.categories.audio,
+    id: "cooking",
+    name: "الأفران والطبخ",
+    nameEn: "Ovens & Cooking",
+    icon: "CookingPot",
+    image: media.categories.cooking,
     order: 2,
     showInHeader: true,
     showInFooter: true,
     showOnHome: true,
   },
   {
-    id: "watches",
-    name: "الساعات الذكية",
-    nameEn: "Smart Watches",
-    icon: "Watch",
-    image: media.categories.watches,
+    id: "fridges",
+    name: "الثلاجات",
+    nameEn: "Refrigerators",
+    icon: "Refrigerator",
+    image: media.categories.fridges,
     order: 3,
     showInHeader: false,
     showInFooter: true,
     showOnHome: true,
   },
   {
-    id: ACCESSORIES_ID,
-    name: "الشواحن والملحقات",
-    nameEn: "Chargers & Accessories",
-    icon: "Plug",
-    image: media.categories.accessories,
+    id: "laundry",
+    name: "الغسيل والتجفيف",
+    nameEn: "Laundry",
+    icon: "WashingMachine",
+    image: media.categories.laundry,
     order: 4,
+    showInHeader: true,
+    showInFooter: true,
+    showOnHome: true,
+  },
+  {
+    id: "vacuums",
+    name: "المكانس",
+    nameEn: "Vacuum Cleaners",
+    icon: "BrushCleaning",
+    image: media.categories.vacuums,
+    order: 5,
     showInHeader: false,
     showInFooter: true,
     showOnHome: true,

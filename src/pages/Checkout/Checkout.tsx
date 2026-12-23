@@ -609,7 +609,7 @@ const Checkout: React.FC = () => {
         title: item.product.name,
         quantity: item.quantity,
         unit_price: item.product.price.toFixed(2),
-        category: "Electronics",
+        category: "Home Appliances",
         reference_id: item.product.id,
         image_url: item.product.images[0] || undefined,
       }));

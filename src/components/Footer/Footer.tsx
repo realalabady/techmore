@@ -24,7 +24,7 @@ const Footer: React.FC = () => {
             <div className="footer-section footer-brand">
               <h3 className="footer-wordmark display">{storeName}</h3>
               <p className="footer-about">
-                متجر أجهزة إلكترونية أصلية. نكتب مواصفات كل جهاز وضمانه
+                متجر أجهزة منزلية أصلية. نكتب مواصفات كل جهاز وضمانه
                 كاملة قبل أن تشتريه.
               </p>
               <div className="footer-social">
@@ -154,7 +154,7 @@ const Footer: React.FC = () => {
             <p className="meta">
               © {new Date().getFullYear()} {storeName} · جميع الحقوق محفوظة
             </p>
-            <p className="meta footer-line">تقنية تعمل كما وُعدت</p>
+            <p className="meta footer-line">أجهزة تعمل كما وُعدت</p>
           </div>
         </div>
       </div>

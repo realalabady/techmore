@@ -8,12 +8,14 @@ import {
   ChevronDown,
   ChevronRight,
   Loader,
-  Smartphone,
-  Laptop,
-  Tv,
-  Gamepad2,
-  Headphones,
-  Watch,
+  CupSoda,
+  Coffee,
+  CookingPot,
+  Microwave,
+  Refrigerator,
+  WashingMachine,
+  BrushCleaning,
+  AirVent,
   Plug,
   Package,
 } from "lucide-react";
@@ -21,12 +23,14 @@ import { useStore } from "../../store/useStore";
 
 // خريطة الأيقونات
 const iconMap: Record<string, React.ElementType> = {
-  Smartphone,
-  Laptop,
-  Tv,
-  Gamepad2,
-  Headphones,
-  Watch,
+  CupSoda,
+  Coffee,
+  CookingPot,
+  Microwave,
+  Refrigerator,
+  WashingMachine,
+  BrushCleaning,
+  AirVent,
   Plug,
   Package,
 };
@@ -539,14 +543,16 @@ const Categories: React.FC = () => {
                       setFormData({ ...formData, icon: e.target.value })
                     }
                   >
-                    <option value="Smartphone">📱 جوالات</option>
-                    <option value="Laptop">💻 لابتوبات</option>
-                    <option value="Tv">📺 تلفزيونات</option>
-                    <option value="Gamepad2">🎮 ألعاب</option>
-                    <option value="Headphones">🎧 سماعات</option>
-                    <option value="Watch">⌚ ساعات</option>
-                    <option value="Plug">🔌 شواحن وملحقات</option>
-                    <option value="Package">📦 أخرى</option>
+                    <option value="CupSoda">خلاطات وعصّارات</option>
+                    <option value="Coffee">ماكينات قهوة</option>
+                    <option value="CookingPot">أفران وطبخ</option>
+                    <option value="Microwave">مايكرويف</option>
+                    <option value="Refrigerator">ثلاجات</option>
+                    <option value="WashingMachine">غسيل وتجفيف</option>
+                    <option value="BrushCleaning">مكانس وتنظيف</option>
+                    <option value="AirVent">تكييف وتهوية</option>
+                    <option value="Plug">أجهزة صغيرة</option>
+                    <option value="Package">أخرى</option>
                   </select>
                 </div>
                 <div className="form-group">

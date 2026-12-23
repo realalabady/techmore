@@ -4,7 +4,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import ProductCard from "../../components/ProductCard/ProductCard";
 import { useStore } from "../../store/useStore";
 import { media } from "../../config/media";
-import { ACCESSORIES_ID } from "../../data/defaultCategories";
+import { SPOTLIGHT_ID } from "../../data/defaultCategories";
 import { heroSources } from "../../utils/heroSlides";
 import {
   categoryPath,
@@ -50,8 +50,8 @@ const Home: React.FC = () => {
   const homeCategories = categories.filter(isCategoryOnHome);
   const shelf = products.filter(isProductOnHome);
   const heroCategory = homeCategories[0];
-  const accessories = categories.find((c) => c.id === ACCESSORIES_ID);
-  const showAccessories = !accessories || isCategoryOnHome(accessories);
+  const spotlight = categories.find((c) => c.id === SPOTLIGHT_ID);
+  const showSpotlight = !spotlight || isCategoryOnHome(spotlight);
 
   const rise = (i = 0) => ({
     initial: reduce ? false : { opacity: 0, y: 20 },
@@ -116,11 +116,11 @@ const Home: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease }}
           >
-            <span className="meta hero-eyebrow">TechMore · أجهزة أصلية</span>
-            <h1 className="display hero-title">تقنية تعمل كما وُعدت</h1>
+            <span className="meta hero-eyebrow">TechMore · أجهزة منزلية</span>
+            <h1 className="display hero-title">أجهزة تعمل كما وُعدت</h1>
             <p className="hero-lede">
-              جوالات، لابتوبات، صوتيات وساعات ذكية. أصلية، بضمان مكتوب وسعر
-              واضح.
+              خلاطات، ماكينات قهوة، أفران، ثلاجات وغسالات. أصلية، بضمان مكتوب
+              وسعر واضح.
             </p>
             <div className="hero-buttons">
               <Link to="/products" className="btn btn-primary btn-lg">
@@ -217,29 +217,29 @@ const Home: React.FC = () => {
         </section>
       )}
 
-      {/* ٦. الملحقات: تختفي إذا أخفى الأدمن تصنيفها من الرئيسية */}
-      {showAccessories && (
+      {/* ٦. ركن القهوة: يختفي إذا أخفى الأدمن تصنيفه من الرئيسية */}
+      {showSpotlight && (
         <section className="roll">
           <div className="container roll-grid">
             <motion.div className="roll-photo" {...rise()}>
               <img
-                src={media.accessories}
-                alt="علب سماعات لاسلكية بيضاء بانعكاس على سطح لامع"
+                src={media.spotlight}
+                alt="ماكينة إسبريسو كروم وفوقها أكواب قهوة"
                 loading="lazy"
               />
             </motion.div>
             <motion.div className="roll-text" {...rise(1)}>
-              <span className="meta roll-eyebrow">الملحقات</span>
-              <h2 className="display">كل ما يكمّل جهازك</h2>
+              <span className="meta roll-eyebrow">ركن القهوة</span>
+              <h2 className="display">قهوة المقهى من مطبخك</h2>
               <p>
-                شواحن، كابلات، سماعات وأغطية مختارة لتعمل مع جهازك من أول مرة.
-                التوافق مكتوب على كل ملحق قبل الشراء.
+                ماكينات إسبريسو، مطاحن وغلايات مختارة للاستعمال اليومي. الضغط
+                والسعة والأبعاد مكتوبة على كل جهاز قبل الشراء.
               </p>
               <Link
-                to={accessories ? categoryPath(accessories) : "/products"}
+                to={spotlight ? categoryPath(spotlight) : "/products"}
                 className="btn btn-primary btn-lg"
               >
-                تصفّح الملحقات
+                تصفّح ماكينات القهوة
               </Link>
             </motion.div>
           </div>

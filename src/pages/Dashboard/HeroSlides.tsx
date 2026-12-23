@@ -273,7 +273,7 @@ const HeroSlides: React.FC = () => {
                       className="form-input"
                       type="text"
                       maxLength={40}
-                      placeholder="مثال: صوتيات"
+                      placeholder="مثال: ماكينات القهوة"
                       value={slide.caption}
                       disabled={saving}
                       onChange={(e) =>

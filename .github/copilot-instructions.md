@@ -2,7 +2,7 @@
 
 ## Architecture Overview
 
-This is an **Arabic RTL e-commerce platform** for electronics, built with React 19 + TypeScript + Vite 7.3, using Firebase (Firestore, Auth, Storage, Functions) as the backend.
+This is an **Arabic RTL e-commerce platform** for home appliances, built with React 19 + TypeScript + Vite 7.3, using Firebase (Firestore, Auth, Storage, Functions) as the backend.
 
 ### Tech Stack
 - **Frontend**: React 19 + TypeScript + Vite 7.3
